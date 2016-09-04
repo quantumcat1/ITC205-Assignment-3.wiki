@@ -1,0 +1,7 @@
+I am going to get rid of the interface classes for the entities Book, Loan and Member. They're redundant. It makes sense to have interfaces if you have more than one class implementing them. For example, you might have a method that takes an argument of the interface type, because it doesn't care which class it is, it just needs to know how to do the common methods. For example, maybe you have an Animal interface with classes Dog and Cat. You have a method Walk that takes Animal as an argument (because it needs to do the interface's methods e.g. "move front right paw"). If you didn't have that interface, you'd have to have two methods, one with argument type Dog and the other with argument type Cat. That would be a big waste of time if the methods were otherwise identical.
+
+However, in this case, there is only **one** class that implements this method. This leads to annoying overhead and possible mistakes, because any time you want to change the functionality of the class, you have to change the interface too. But, having the interface gives you absolutely no benefit in return (if there's a method that takes an argument of the interface, it would be identically effective to just take an argument of the implementing class).
+
+So I am getting rid of the interfaces for Book, Loan, and Member.
+
+I haven't looked at the Dao and Helper objects yet, but if they are similar (one interface just having one class implementing it) they will be gone too. I will try to remember to update this post if I do that.
