@@ -1,0 +1,10 @@
+Thinking about the classes, a few things that are given in the assignment don't make sense.
+
+* The IBook interface has methods to enquire about the Loan that the book belongs to. This doesn't make sense. If you find a random library book in the street, can you tell who borrowed it and when? No. 
+* In the ILoan interface, you can check whether a book is overdue (that makes sense, a loan should know when it was borrowed and how long the loan is for). However, there is no "getBorrowDate" or "setBorrowDate" methods, which suggests that it wasn't intended that the Loan know when it was taken out. This is silly - that is one of the main pieces of info a loan should know about (as well as which member was the borrower and which book was borrowed).
+* The IMember interface has methods for checking what loans the member has. Abstractly, this might make sense (after all, a member receives a receipt after borrowing to see what they need to return). However, if the member object has control over the loans, that means that in order to find the books, you have to have a collection of Members, and then if you want to find a book, you have to go through each of their collection of loans to find the books at the end of it. This is no better than if you want to find a member, having a collection of books who know what loan they belong to and then going through each of those to get to the member. It makes a lot more sense to have a collection of loans, each with a member and borrower. I don't know the theory to back that up but it just makes sense to me.
+Well, I guess because if a Loan knows the Member, the Member shouldn't know the Loan (otherwise that leaves room for inconsistency).
+
+So, to fix this all, this will be the data structure for the three classes, and all the other classes (DAO, Helper etc) might have to be changed a lot:
+
+![data structure](quantumc.at/erin/datastruture.jpg)
