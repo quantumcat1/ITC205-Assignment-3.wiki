@@ -7,4 +7,4 @@ Well, I guess because if a Loan knows the Member, the Member shouldn't know the 
 
 So, to fix this all, this will be the data structure for the three classes, and all the other classes (DAO, Helper etc) might have to be changed a lot:
 
-![data structure](quantumc.at/datastruture.jpg)
+![data structure](quantumc.at/Data struture.jpg)
